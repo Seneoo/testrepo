@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Test Repository - Giuseppe Caldarola. Repository GitHub di esempio e comandi Git utilizzati.">
+  <title>Test Repository - Giuseppe Caldarola</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --foreground: #111111;
+      --muted: #666666;
+      --border: #dddddd;
+      --terminal: #080808;
+      --terminal-text: #f2f2f2;
+      --terminal-muted: #a7a7a7;
+      --mono: Consolas, "Courier New", monospace;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
+
+    header { border-bottom: 1px solid var(--border); }
+    nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .site-name { font-size: 15px; font-weight: 700; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, footer a:hover { text-decoration: underline; }
+
+    .intro { padding: 82px 0 62px; }
+    .eyebrow { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    h1 { margin: 0; font-size: clamp(38px, 7vw, 64px); line-height: 1.08; letter-spacing: -2px; }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: 18px; }
+    .description { max-width: 650px; margin: 22px 0 0; font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .button {
+      display: inline-block;
+      padding: 10px 15px;
+      border: 1px solid var(--foreground);
+      background: var(--foreground);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .15s ease, color .15s ease;
+    }
+    .button:hover { background: #ffffff; color: #111111; }
+    .button.secondary { background: #ffffff; color: #111111; }
+    .button.secondary:hover { background: #111111; color: #ffffff; }
+
+    section { padding: 34px 0; border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 14px; font-size: 25px; letter-spacing: -.5px; }
+    h3 { margin: 0 0 5px; font-size: 16px; }
+    p { margin-top: 0; }
+    .repo-description { max-width: 700px; margin-bottom: 18px; }
+    .repo-details { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0; }
+    .repo-details div { min-width: 130px; }
+    .repo-details small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .repo-details strong { font-size: 14px; }
+    .branch-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+    .branch { padding: 4px 9px; border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; }
+
+    .workflow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .step {
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .step:hover { border-color: #111111; transform: translateY(-2px); }
+    .step-number {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #111111;
+      border-radius: 50%;
+      color: #111111;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .step h3 { margin-top: 13px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .terminal {
+      overflow: hidden;
+      border: 1px solid #222222;
+      background: var(--terminal);
+      color: var(--terminal-text);
+    }
+    .terminal-bar {
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 13px;
+      border-bottom: 1px solid #333333;
+      background: #151515;
+    }
+    .terminal-title { display: flex; align-items: center; gap: 10px; color: #eeeeee; font: 12px var(--mono); }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #aaaaaa; }
+    .copy-button {
+      padding: 6px 9px;
+      border: 1px solid #777777;
+      background: transparent;
+      color: #ffffff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-button:hover { background: #ffffff; color: #111111; }
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      color: var(--terminal-text);
+      font: 12px/1.9 var(--mono);
+      tab-size: 2;
+    }
+    code .comment { color: var(--terminal-muted); }
+    code .prompt { color: #ffffff; }
+    code .cmd { color: #ffffff; font-weight: 700; }
+    code .string { color: #d0d0d0; }
+
+    footer { margin-top: 30px; border-top: 1px solid var(--border); }
+    .footer-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .github-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      border: 1px solid #111111;
+      background: #111111;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .github-button:hover {
+      background: #ffffff;
+      color: #111111;
+      transform: translateY(-2px);
+    }
+    .github-button .arrow { font-size: 17px; line-height: 1; }
+
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, 900px); }
+      nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 14px 0; }
+      .nav-links { gap: 14px; }
+      .intro { padding: 60px 0 45px; }
+      .workflow { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
+    }
+    @media (max-width: 420px) {
+      .workflow { grid-template-columns: 1fr; }
+      .terminal-bar { align-items: flex-start; flex-direction: column; }
+      pre { padding: 14px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Navigazione principale">
+      <a class="site-name" href="#home">Test Repository</a>
+      <div class="nav-links">
+        <a href="#repository">Repository</a>
+        <a href="#workflow">Passaggi</a>
+        <a href="#comandi">Comandi Git</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="container">
+    <div class="intro">
+      <p class="eyebrow">Progetto GitHub</p>
+      <h1>Test Repository</h1>
+      <p class="subtitle">Giuseppe Caldarola</p>
+      <p class="description">Una repository di esempio per mostrare i passaggi fondamentali di Git: inizializzazione, primo commit, collegamento a GitHub e creazione di un nuovo branch.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/Seneoo/testrepo" target="_blank" rel="noopener noreferrer">Vai alla repository</a>
+        <a class="button secondary" href="#comandi">Visualizza i comandi</a>
+      </div>
+    </div>
+
+    <section id="repository">
+      <h2>Repository</h2>
+      <p class="repo-description">La repository <strong>Seneoo/testrepo</strong> è stata creata in locale con PowerShell e successivamente caricata su GitHub. Il primo commit contiene il file <code>esempio.txt</code>.</p>
+      <div class="repo-details">
+        <div><small>Nome</small><strong>testrepo</strong></div>
+        <div><small>Proprietario</small><strong>Seneoo</strong></div>
+        <div><small>Branch principale</small><strong>main</strong></div>
+        <div><small>Primo commit</small><strong>primo commit</strong></div>
+      </div>
+      <div class="branch-list" aria-label="Branch del repository">
+        <span class="branch">main</span>
+        <span class="branch">esempiobranch</span>
+        <span class="branch">esempio.txt</span>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://github.com/Seneoo/testrepo" target="_blank" rel="noopener noreferrer">Apri il codice su GitHub</a>
+        <a class="button secondary" href="https://github.com/Seneoo/testrepo/tree/esempiobranch" target="_blank" rel="noopener noreferrer">Visualizza esempiobranch</a>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>Passaggi principali</h2>
+      <div class="workflow">
+        <article class="step"><span class="step-number">1</span><h3>Inizializzazione</h3><p><code>git init</code> crea la repository Git nella cartella locale.</p></article>
+        <article class="step"><span class="step-number">2</span><h3>Primo commit</h3><p><code>git add</code> prepara i file e <code>git commit</code> salva le modifiche.</p></article>
+        <article class="step"><span class="step-number">3</span><h3>Collegamento</h3><p><code>git remote</code> associa la cartella locale alla repository GitHub.</p></article>
+        <article class="step"><span class="step-number">4</span><h3>Pubblicazione</h3><p><code>git push</code> invia i branch su GitHub.</p></article>
+      </div>
+    </section>
+
+    <section id="comandi">
+      <h2>Comandi utilizzati</h2>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-title"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Windows PowerShell 5.1</div>
+          <button class="copy-button" id="copyCommands" type="button"><span>Copia comandi</span></button>
+        </div>
+        <pre><code id="commandText"><span class="comment"># Apri la cartella del progetto</span>
+<span class="prompt">PS&gt;</span> cd $HOME\Downloads\TestRepo
+
+<span class="comment"># Inizializza Git e configura l'identità</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git init</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git config user.name</span> <span class="string">"Seneoo"</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git config user.email</span> <span class="string">"la-tua-email@example.com"</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git branch -M main</span>
+
+<span class="comment"># Aggiungi i file e crea il primo commit</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git add .</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git commit -m</span> <span class="string">"primo commit"</span>
+
+<span class="comment"># Collega GitHub e pubblica il branch main</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git remote add origin</span> <span class="string">https://TOKEN@github.com/Seneoo/testrepo.git</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git push -u origin main</span>
+
+<span class="comment"># Crea e pubblica un nuovo branch</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git checkout -b esempiobranch</span>
+<span class="prompt">PS&gt;</span> <span class="cmd">git push -u origin esempiobranch</span></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content container">
+      <span>© <span id="year"></span> Test Repository - Giuseppe Caldarola</span>
+      <a class="github-button" href="https://github.com/Seneoo" target="_blank" rel="noopener noreferrer">
+        <span>Visita GitHub · @Seneoo</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const commands = `cd $HOME\\Downloads\\TestRepo
+git init
+git config user.name "Seneoo"
+git config user.email "la-tua-email@example.com"
+git branch -M main
+git add .
+git commit -m "primo commit"
+git remote add origin https://TOKEN@github.com/Seneoo/testrepo.git
+git push -u origin main
+git checkout -b esempiobranch
+git push -u origin esempiobranch`;
+
+    document.getElementById('copyCommands').addEventListener('click', async () => {
+      const buttonText = document.querySelector('#copyCommands span');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(commands);
+        } else {
+          throw new Error('Clipboard API non disponibile');
+        }
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = commands;
+        field.style.position = 'fixed';
+        field.style.left = '-9999px';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      buttonText.textContent = 'Copiato!';
+      window.setTimeout(() => { buttonText.textContent = 'Copia comandi'; }, 1800);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
