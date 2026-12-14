@@ -1,0 +1,52 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. Tutti i diritti sono riservati.
+
+PS C:\Users\giusc> cd Downloads
+PS C:\Users\giusc\Downloads> ls
+
+
+    Directory: C:\Users\giusc\Downloads
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----       19/apr/2026     22:14                Personale
+d-----       25/nov/2026     18:51                Programmazione
+d-----       14/dic/2026     12:00                TestRepo
+
+
+PS C:\Users\giusc\Downloads> cd TestRepo
+PS C:\Users\giusc\Downloads\TestRepo> git init
+Initialized empty Git repository in C:/Users/giusc/Downloads/TestRepo/.git/
+PS C:\Users\giusc\Downloads\TestRepo> git config user.name "Seneoo"
+PS C:\Users\giusc\Downloads\TestRepo> git config user.email "giuscald17@gmail.com"
+PS C:\Users\giusc\Downloads\TestRepo> git branch -M main
+PS C:\Users\giusc\Downloads\TestRepo> git add .
+PS C:\Users\giusc\Downloads\TestRepo> git commit -m "primo commit"
+[main (root-commit) 7857bd3] primo commit
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 esempio.txt
+PS C:\Users\giusc\Downloads\TestRepo> git remote add origin https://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@github.com/Seneoo/testrepo.git
+PS C:\Users\giusc\Downloads\TestRepo> git push -u origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 212 bytes | 212.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/Seneoo/testrepo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PS C:\Users\giusc\Downloads\TestRepo> git checkout -b esempiobranch
+Switched to a new branch 'esempiobranch'
+PS C:\Users\giusc\Downloads\TestRepo> git push -u origin esempiobranch
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'esempiobranch' on GitHub by visiting:
+remote:      https://github.com/Seneoo/testrepo/pull/new/esempiobranch
+remote:
+To https://github.com/Seneoo/testrepo.git
+ * [new branch]      esempiobranch -> esempiobranch
+branch 'esempiobranch' set up to track 'origin/esempiobranch'.
+PS C:\Users\giusc\Downloads\TestRepo> git push -u origin esempiobranch
+branch 'esempiobranch' set up to track 'origin/esempiobranch'.
+Everything up-to-date
+PS C:\Users\giusc\Downloads\TestRepo>
